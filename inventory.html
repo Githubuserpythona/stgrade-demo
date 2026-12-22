@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Инвентарь — Rustgrade Demo</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="bg-black/80 backdrop-blur-lg border-b border-white/10 fixed w-full top-0 left-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+            <a href="index.html" class="text-2xl font-bold tracking-wider rust-orange">Rustgrade</a>
+            <nav class="hidden md:flex items-center gap-8">
+                <a href="index.html" class="text-sm font-medium hover:text-white transition-colors">Главная</a>
+                <a href="catalog.html" class="text-sm font-medium hover:text-white transition-colors">Каталог</a>
+                <a href="inventory.html" class="text-sm font-medium hover:text-white transition-colors active">Инвентарь</a>
+            </nav>
+            <div class="flex items-center gap-3">
+                <button class="rounded-full w-8 h-8 bg-white/10 backdrop-blur-lg flex items-center justify-center" onclick="toggleDarkMode()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h6l2 3h12a2 2 0 0 1 2 2v8z"/>
+                        <path d="M12 9v4 M15 12h3 M9 12h3"/>
+                    </svg>
+                </button>
+                <button class="rounded-full w-8 h-8 bg-white/10 backdrop-blur-lg flex items-center justify-center hidden md:block" id="dark-mode-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"/>
+                        <line x1="12" y1="1" x2="12" y2="3"/>
+                        <line x1="12" y1="21" x2="12" y2="23"/>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                        <line x1="1" y1="12" x2="3" y2="12"/>
+                        <line x1="21" y1="12" x2="23" y2="12"/>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Section -->
+    <section class="py-32 pb-16">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h1 class="text-5xl md:text-6xl font-bold leading-tight mb-6 rust-orange">
+                        Мой инвентарь
+                    </h1>
+                    <p class="text-lg md:text-xl text-white/60 mb-8 max-w-lg">
+                        Здесь отображаются все ваши скины и история улучшений.
+                    </p>
+                    <div class="flex flex-wrap gap-3">
+                        <button class="px-6 py-3 bg-rust-orange text-black font-medium rounded-full hover:bg-orange-600 transition-colors">
+                            Добавить скин
+                        </button>
+                        <button class="px-6 py-3 border border-white/20 text-white rounded-full hover:border-white transition-colors">
+                            История
+                        </button>
+                    </div>
+                    <div class="mt-12 grid grid-cols-2 gap-4">
+                        <div class="p-4 bg-white/5 rounded-lg">
+                            <p class="text-sm text-white/40">Всего скинов</p>
+                            <p class="text-lg font-bold rust-orange">12</p>
+                        </div>
+                        <div class="p-4 bg-white/5 rounded-lg">
+                            <p class="text-sm text-white/40">Общая стоимость</p>
+                            <p class="text-lg font-bold rust-orange">2,150€</p>
+                        </div>
+                        <div class="p-4 bg-white/5 rounded-lg">
+                            <p class="text-sm text-white/40">Последнее улучшение</p>
+                            <p class="text-lg font-bold rust-orange">3 часа назад</p>
+                        </div>
+                        <div class="p-4 bg-white/5 rounded-lg">
+                            <p class="text-sm text-white/40">Успешность</p>
+                            <p class="text-lg font-bold rust-orange">78%</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Inventory Stats Card -->
+                <div class="relative">
+                    <div class="bg-black/50 backdrop-blur-lg rounded-2xl p-8 max-w-md">
+                        <h3 class="text-xl font-bold mb-4">Статистика инвентаря</h3>
+                        <div class="grid grid-cols-3 gap-4 mt-6">
+                            <div>
+                                <p class="text-3xl font-bold rust-orange">12</p>
+                                <p class="text-white/60 text-sm">Скинов</p>
+                            </div>
+                            <div>
+                                <p class="text-3xl font-bold rust-orange">78%</p>
+                                <p class="text-white/60 text-sm">Успешность</p>
+                            </div>
+                            <div>
+                                <p class="text-3xl font-bold rust-orange">2,150€</p>
+                                <p class="text-white/60 text-sm">В стоимости</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Decorative items -->
+                    <div class="absolute -top-4 -right-4 flex gap-2">
+                        <div class="w-12 h-12 bg-gray-800 rounded flex items-center justify-center">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h6l2 3h12a2 2 0 0 1 2 2v8z"/></svg>
+                        </div>
+                        <div class="w-12 h-12 bg-gray-800 rounded flex items-center justify-center">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h6l2 3h12a2 2 0 0 1 2 2v8z"/></svg>
+                        </div>
+                        <div class="w-12 h-12 bg-gray-800 rounded flex items-center justify-center">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h6l2 3h12a2 2 0 0 1 2 2v8z"/></svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upgrade History Section -->
+    <section class="py-24 bg-white/5">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="max-h-96 overflow-y-auto">
+                <h2 class="text-3xl font-bold mb-6 rust-orange">История улучшений</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- History Item 1 -->
+                    <div class="bg-white/5 rounded-lg p-4 border border-white/10">
+                        <div class="flex items-baseline gap-2 mb-2">
+                            <span class="text-2xl font-bold rust-orange">+1</span>
+                            <span class="text-white/40">Улучшение</span>
+                        </div>
+                        <p class="text-white/60 text-sm mb-2">AK-47 | Redline</p>
+                        <p class="text-xs text-white/40">125€ → 145€</p>
+                    </div>
+                    <!-- History Item 2 -->
+                    <div class="bg-white/5 rounded-lg p-4 border border-white/10">
+                        <div class="flex items-baseline gap-2 mb-2">
+                            <span class="text-2xl font-bold rust-orange">+2</span>
+                            <span class="text-white/40">Улучшение</span>
+                        </div>
+                        <p class="text-white/60 text-sm mb-2">M4A4 | Howl</p>
+                        <p class="text-xs text-white/40">89€ → 110€</p>
+                    </div>
+                    <!-- History Item 3 -->
+                    <div class="bg-white/5 rounded-lg p-4 border border-white/10">
+                        <div class="flex items-baseline gap-2 mb-2">
+                            <span class="text-2xl font-bold rust-orange">+0</span>
+                            <span class="text-white/40">Улучшение</span>
+                        </div>
+                        <p class="text-white/60 text-sm mb-2">P250 | Asimov</p>
+                        <p class="text-xs text-white/40">45€ (возврат)</p>
+                    </div>
+                    <!-- History Item 4 -->
+                    <div class="bg-white/5 rounded-lg p-4 border border-white/10">
+                        <div class="flex items-baseline gap-2 mb-2">
+                            <span class="text-2xl font-bold rust-orange">+3</span>
+                            <span class="text-white/40">Улучшение</span>
+                        </div>
+                        <p class="text-white/60 text-sm mb-2">Karambit | Fade</p>
+                        <p class="text-xs text-white/40">320€ → 410€</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-black/80 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-8 mb-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Rustgrade</h3>
+                    <p class="text-white/60 text-sm">Платформа улучшения сkins для Rust.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Ссылки</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-white/60 hover:text-white transition-colors">Главная</a></li>
+                        <li><a href="catalog.html" class="text-white/60 hover:text-white transition-colors">Каталог</a></li>
+                        <li><a href="inventory.html" class="text-white/60 hover:text-white transition-colors">Инвентарь</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Ресурсы</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-white/60 hover:text-white transition-colors">API</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Сообщество</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-white/60 hover:text-white transition-colors">Discord</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-white/60 text-sm">2024 Rustgrade Demo. Для демонстрации.</p>
+                <div class="flex gap-3">
+                    <a href="#" class="text-white/40 hover:text-white transition-colors w-8 h-8 rounded-full flex items-center justify-center" aria-label="Telegram">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.48 21.97a5.99 5.99 0 0 1-.82-.35 5.99 5.99 0 0 1-.37-1.96 5.99 5.99 0 0 1 .07-2.59A5.98 5.98 0 0 1 2.09 15c0-2.05 1.35-3.53 3.02-4.04.48-.22.93-.38 1.38-.47 2.09a5.98 5.98 0 0 1 1.58 1.77c.16.68.23 1.43.23 2.23 0 3.52-2.6 6.45-6.3 6.96-1.07.1-2.03.1-3.01.03a5.98 5.98 0 0 1-.76-.28 5.99 5.99 0 0 1-.54-.77 5.99 5.99 0 0 1-.19-1.48 5.99 5.99 0 0 1 .12-1.95 5.99 5.99 0 0 1 .68-1.08 5.99 5.99 0 0 1 1.19-.53c2.08 0 3.68-1.36 3.95-3.31.24-1.18.18-2.56.08-3.53a5.99 5.99 0 0 1-.51-1.31 5.99 5.99 0 0 1-.28-.55 5.99 5.99 0 0 1-.28-.18 5.99 5.99 0 0 1-.26-.08z"/><path d="M6.3 9.18.5 18.88a2 2 0 0 0 .26 1.41h15.04a2 2 0 0 0 1.96-.6l3.03-5.68a2 2 0 0 0-1.88-1.8h-9.04a2 2 0 0 0-1.96.58l-.76 1.38z"/></svg>
+                    </a>
+                    <a href="#" class="text-white/40 hover:text-white transition-colors w-8 h-8 rounded-full flex items-center justify-center" aria-label="Twitter">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.4 4.4 0 0 0-7.86 3v1A10.6 10.6 0 0 1 3 4s-4 9 5 13a11.12 11.12 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+                    </a>
+                    <a href="#" class="text-white/40 hover:text-white transition-colors w-8 h-8 rounded-full flex items-center justify-center" aria-label="Discord">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+</body>
+</html>

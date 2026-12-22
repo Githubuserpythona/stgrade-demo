@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Донат — Rustgrade Demo</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="bg-black/80 backdrop-blur-lg border-b border-white/10 fixed w-full top-0 left-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+            <a href="index.html" class="text-2xl font-bold tracking-wider rust-orange">Rustgrade</a>
+            <nav class="hidden md:flex items-center gap-8">
+                <a href="index.html" class="text-sm font-medium hover:text-white transition-colors">Главная</a>
+                <a href="catalog.html" class="text-sm font-medium hover:text-white transition-colors">Каталог</a>
+                <a href="inventory.html" class="text-sm font-medium hover:text-white transition-colars">Инвентарь</a>
+            </nav>
+            <div class="flex items-center gap-3">
+                <button class="rounded-full w-8 h-8 bg-white/10 backdrop-blur-lg flex items-center justify-center" onclick="toggleDarkMode()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h6l2 3h12a2 2 0 0 1 2 2v8z"/>
+                        <path d="M12 9v4 M15 12h3 M9 12h3"/>
+                    </svg>
+                </button>
+                <button class="rounded-full w-8 h-8 bg-white/10 backdrop-blur-lg flex items-center justify-center hidden md:block" id="dark-mode-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"/>
+                        <line x1="12" y1="1" x2="12" y2="3"/>
+                        <line x1="12" y1="21" x2="12" y2="23"/>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                        <line x1="1" y1="12" x2="3" y2="12"/>
+                        <line x1="21" y1="12" x2="23" y2="12"/>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Donate Section -->
+    <section class="min-h-screen py-32 pb-16">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-5xl md:text-6xl font-bold leading-tight mb-6 rust-orange">Поддержка проекта</h2>
+                <p class="text-lg md:text-xl text-white/60 max-w-2xl mx-auto">
+                    Rustgrade работает благодаря поддержке сообщества. Ваш донат помогает поддерживать серверы, 
+                    разработку новых функций и повышение безопасности платформы.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+                <!-- Donation Tier 1 -->
+                <div class="bg-white/5 rounded-2xl p-8 text-center border border-white/10 hover:border-white/20 transition-colors">
+                    <div class="w-16 h-16 bg-rust-orange/20 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.48 21.97a5.99 5.99 0 0 1-.82-.35 5.99 5.99 0 0 1-.37-1.96 5.99 5.99 0 0 1 .07-2.59A5.98 5.98 0 0 1 2.09 15c0-2.05 1.35-3.53 3.02-4.04.48-.22.93-.38 1.38-.47 2.09a5.98 5.98 0 0 1 1.58 1.77c.16.68.23 1.43.23 2.23 0 3.52-2.6 6.45-6.3 6.96-1.07.1-2.03.1-3.01.03a5.98 5.98 0 0 1-.76-.28 5.99 5.99 0 0 1-.54-.77 5.99 5.99 0 0 1-.19-1.48 5.99 5.99 0 0 1 .12-1.95 5.99 5.99 0 0 1 .68-1.08 5.99 5.99 0 0 1 1.19-.53c2.08 0 3.68-1.36 3.95-3.31.24-1.18.18-2.56.08-3.53a5.99 5.99 0 0 1-.51-1.31 5.99 5.99 0 0 1-.28-.55 5.99 5.99 0 0 1-.28-.18 5.99 5.99 0 0 1-.26-.08z"/><path d="M6.3 9.18.5 18.88a2 2 0 0 0 .26 1.41h15.04a2 2 0 0 0 1.96-.6l3.03-5.68a2 2 0 0 0-1.88-1.8h-9.04a2 2 0 0 0-1.96.58l-.76 1.38z"/></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">5€ — Малый донат</h3>
+                    <p class="text-white/60 text-sm mb-4">Помогать проекту развиваться</p>
+                    <ul class="space-y-2 text-white/50 text-sm">
+                        <li>✓ Поддержка серверов</li>
+                        <li>✓ Приоритетная поддержка</li>
+                        <li>✓ Доступ к бету-функциям</li>
+                    </ul>
+                    <button class="w-full px-6 py-3 mt-4 bg-rust-orange text-black font-medium rounded-lg hover:bg-orange-600 transition-colors">
+                        Выбрать
+                    </button>
+                </div>
+
+                <!-- Donation Tier 2 -->
+                <div class="bg-white/5 rounded-2xl p-8 text-center border border-white/10 hover:border-white/20 transition-colors">
+                    <div class="w-16 h-16 bg-rust-orange/20 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.48 21.97a5.99 5.99 0 0 1-.82-.35 5.99 5.99 0 0 1-.37-1.96 5.99 5.99 0 0 1 .07-2.59A5.98 5.98 0 0 1 2.09 15c0-2.05 1.35-3.53 3.02-4.04.48-.22.93-.38 1.38-.47 2.09a5.98 5.98 0 0 1 1.58 1.77c.16.68.23 1.43.23 2.23 0 3.52-2.6 6.45-6.3 6.96-1.07.1-2.03.1-3.01.03a5.98 5.98 0 0 1-.76-.28 5.99 5.99 0 0 1-.54-.77 5.99 5.99 0 0 1-.19-1.48 5.99 5.99 0 0 1 .12-1.95 5.99 5.99 0 0 1 .68-1.08 5.99 5.99 0 0 1 1.19-.53c2.08 0 3.68-1.36 3.95-3.31.24-1.18.18-2.56.08-3.53a5.99 5.99 0 0 1-.51-1.31 5.99 5.99 0 0 1-.28-.55 5.99 5.99 0 0 1-.28-.18 5.99 5.99 0 0 1-.26-.08z"/><path d="M6.3 9.18.5 18.88a2 2 0 0 0 .26 1.41h15.04a2 2 0 0 0 1.96-.6l3.03-5.68a2 2 0 0 0-1.88-1.8h-9.04a2 2 0 0 0-1.96.58l-.76 1.38z"/></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">10€ — Средний донат</h3>
+                    <p class="text-white/60 text-sm mb-4">Развитие новых функций</p>
+                    <ul class="space-y-2 text-white/50 text-sm">
+                        <li>✓ Все преимущества мального доната</li>
+                        <li>✓ Специальная роль в Discord</li>
+                        <li>✓ Уникальная аватарная рамка</li>
+                        <li>✓ Вывод приоритетных запросов</li>
+                    </ul>
+                    <button class="w-full px-6 py-3 mt-4 bg-rust-orange text-black font-medium rounded-lg hover:bg-orange-600 transition-colors">
+                        Выбрать
+                    </button>
+                </div>
+
+                <!-- Donation Tier 3 -->
+                <div class="bg-white/5 rounded-2xl p-8 text-center border border-white/10 hover:border-white/20 transition-colors">
+                    <div class="w-16 h-16 bg-rust-orange/20 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.48 21.97a5.99 5.99 0 0 1-.82-.35 5.99 5.99 0 0 1-.37-1.96 5.99 5.99 0 0 1 .07-2.59A5.98 5.98 0 0 1 2.09 15c0-2.05 1.35-3.53 3.02-4.04.48-.22.93-.38 1.38-.47 2.09a5.98 5.98 0 0 1 1.58 1.77c.16.68.23 1.43.23 2.23 0 3.52-2.6 6.45-6.3 6.96-1.07.1-2.03.1-3.01.03a5.98 5.98 0 0 1-.76-.28 5.99 5.99 0 0 1-.54-.77 5.99 5.99 0 0 1-.19-1.48 5.99 5.99 0 0 1 .12-1.95 5.99 5.99 0 0 1 .68-1.08 5.99 5.99 0 0 1 1.19-.53c2.08 0 3.68-1.36 3.95-3.31.24-1.18.18-2.56.08-3.53a5.99 5.99 0 0 1-.51-1.31 5.99 5.99 0 0 1-.28-.55 5.99 5.99 0 0 1-.28-.18 5.99 5.99 0 0 1-.26-.08z"/><path d="M6.3 9.18.5 18.88a2 2 0 0 0 .26 1.41h15.04a2 2 0 0 0 1.96-.6l3.03-5.68a2 2 0 0 0-1.88-1.8h-9.04a2 2 0 0 0-1.96.58l-.76 1.38z"/></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">15€ — Большой донат</h3>
+                    <p class="text-white/60 text-sm mb-4">Неограниченные возможности</p>
+                    <ul class="space-y-2 text-white/50 text-sm">
+                        <li>✓ Все преимущества среднего доната</li>
+                        <li>✓ Персональный менеджер</li>
+                        <li>✋ Возможность влиять на Roadmap</li>
+                        <li>✓ Вывод любых skins</li>
+                        <li>✓ Cashback 5%</li>
+                    </ul>
+                    <button class="w-full px-6 py-3 mt-4 bg-rust-orange text-black font-medium rounded-lg hover:bg-orange-600 transition-colors">
+                        Выбрать
+                    </button>
+                </div>
+            </div>
+
+            <!-- Payment Methods -->
+            <div class="bg-white/5 rounded-2xl p-8 border border-white/10 mb-12">
+                <h3 class="text-xl font-bold mb-6 rust-orange">Способы оплаты</h3>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="p-4 bg-gray-900 rounded-lg">
+                        <p class="text-white/60 font-medium mb-2">PayPal</p>
+                        <p class="text-white/40 text-sm">Быстрая и безопасная оплата</p>
+                    </div>
+                    <div class="p-4 bg-gray-900 rounded-lg">
+                        <p class="text-white/60 font-medium mb-2">Cryptocurrency</p>
+                        <p class="text-white/40 text-sm">Bitcoin, Ethereum, USDT</p>
+                    </div>
+                    <div class="p-4 bg-gray-900 rounded-lg">
+                        <p class="text-white/60 font-medium mb-2">Bank Card</p>
+                        <p class="text-white/40 text-sm">Visa, MasterCard, Mir</p>
+                    </div>
+                    <div class="p-4 bg-gray-900 rounded-lg">
+                        <p class="text-white/60 font-medium mb-2">Mobile Balance</p>
+                        <p class="text-white/40 text-sm">QIWI, Yandex.Money, WebMoney</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Donation Impact -->
+            <div class="bg-white/5 rounded-2xl p-8 border border-white/10">
+                <h3 class="text-xl font-bold mb-4 rust-orange">Влияние вашего доната</h3>
+                <div grid grid-cols-2 gap-4>
+                    <div>
+                        <p class="text-3xl font-bold rust-orange">1,247</p>
+                        <p class="text-white/60 text-sm">Pro игроков</p>
+                    </div>
+                    <div>
+                        <p class="text-3xl font-bold rust-orange">99.9%</p>
+                        <p class="text-white/60 text-sm">Время простоя</p>
+                    </div>
+                    <div>
+                        <p class="text-3xl font-bold rust-orange">24/7</p>
+                        <p class="text-white/60 text-sm">Поддержка</p>
+                    </div>
+                    <div>
+                        <p class="text-3xl font-bold rust-orange">50ms</p>
+                        <p class="text-white/60 text-sm">Скорость обработки</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-black/80 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-8 mb-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Rustgrade</h3>
+                    <p class="text-white/60 text-sm">Платформа улучшения сkins для Rust.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Ссылки</h4>
+                    <ul class="space-y-2">
+                        <li><a href="index.html" class="text-white/60 hover:text-white transition-colors">Главная</a></li>
+                        <li><a href="catalog.html" class="text-white/60 hover:text-white transition-colors">Каталог</a></li>
+                        <li><a href="inventory.html" class="text-white/60 hover:text-white transition-colars">Инвентарь</a></li>
+                        <li><a href="donate.html" class="text-white/60 hover:text-white transition-colors">Донат</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Ресурсы</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-white/60 hover:text-white transition-colors">API</a></li>
+                        <li><a href="#" class="text-white/60 hover:text-white transition-colors">Документация</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Сообщество</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-white/60 hover:text-white transition-colors">Discord</a></li>
+                        <li><a href="#" class="text-white/60 hover:text-white transition-colors">Форум</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-white/60 text-sm">2024 Rustgrade Demo. Для демонстрации.</p>
+                <div class="flex gap-3">
+                    <a href="#" class="text-white/40 hover:text-white transition-colors w-8 h-8 rounded-full flex items-center justify-center" aria-label="Telegram">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.48 21.97a5.99 5.99 0 0 1-.82-.35 5.99 5.99 0 0 1-.37-1.96 5.99 5.99 0 0 1 .07-2.59A5.98 5.98 0 0 1 2.09 15c0-2.05 1.35-3.53 3.02-4.04.48-.22.93-.38 1.38-.47 2.09a5.98 5.98 0 0 1 1.58 1.77c.16.68.23 1.43.23 2.23 0 3.52-2.6 6.45-6.3 6.96-1.07.1-2.03.1-3.01.03a5.98 5.98 0 0 1-.76-.28 5.99 5.99 0 0 1-.54-.77 5.99 5.99 0 0 1-.19-1.48 5.99 5.99 0 0 1 .12-1.95 5.99 5.99 0 0 1 .68-1.08 5.99 5.99 0 0 1 1.19-.53c2.08 0 3.68-1.36 3.95-3.31.24-1.18.18-2.56.08-3.53a5.99 5.99 0 0 1-.51-1.31 5.99 5.99 0 0 1-.28-.55 5.99 5.99 0 0 1-.28-.18 5.99 5.99 0 0 1-.26-.08z"/><path d="M6.3 9.18.5 18.88a2 2 0 0 0 .26 1.41h15.04a2 2 0 0 0 1.96-.6l3.03-5.68a2 2 0 0 0-1.88-1.8h-9.04a2 2 0 0 0-1.96.58l-.76 1.38z"/></svg>
+                    </a>
+                    <a href="#" class="text-white/40 hover:text-white transition-colors w-8 h-8 rounded-full flex items-center justify-center" aria-label="Twitter">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.4 4.4 0 0 0-7.86 3v1A10.6 10.6 0 0 1 3 4s-4 9 5 13a11.12 11.12 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+                    </a>
+                    <a href="#" class="text-white/40 hover:text-white transition-colors w-8 h-8 rounded-full flex items-center justify-center" aria-label="Discord">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
