@@ -1,16 +1,29 @@
-// Demo Rustgrade Upgrade System - Client-Side Only with Registration
+// Demo Rustgrade Upgrade System - Client-Side with Admin Panel & Multiplayer
 // No database required - all data stored in client's localStorage
 
 document.addEventListener('DOMContentLoaded', function() {
+    // ==========================================
+    // CONFIGURATION
+    // ==========================================
+    const CONFIG = {
+        adminPassword: 'rustgrade2024',
+        maxConcurrentUsers: 5,
+        upgradeChanceMultiplier: 1.0,
+        enableMultiplayer: true,
+        defaultSkinsPerUser: 3
+    };
+    
     // ==========================================
     // USER MANAGEMENT (client-side only, no DB)
     // ==========================================
     const USER_KEY = 'rustgrade_current_user';
     const USERS_KEY = 'rustgrade_users';
+    const SESSIONS_KEY = 'rustgrade_sessions';
     const INVENTORY_PREFIX = 'rustgrade_inventory_';
     const UPGRADE_COUNT_PREFIX = 'rustgrade_upgrades_';
     const TOTAL_SPENT_PREFIX = 'rustgrade_spent_';
     const USERNAME_DISPLAY_KEY = 'rustgrade_username';
+    const CURRENT_SESSION_KEY = 'rustgrade_current_session';
     
     // Users database (stored in localStorage)
     function getUsers() {
@@ -20,6 +33,16 @@ document.addEventListener('DOMContentLoaded', function() {
     
     function saveUsers(users) {
         localStorage.setItem(USERS_KEY, JSON.stringify(users));
+    }
+    
+    // Sessions for multiplayer (shared skin pools)
+    function getSessions() {
+        const data = localStorage.getItem(SESSIONS_KEY);
+        return data ? JSON.parse(data) : {};
+    }
+    
+    function saveSessions(sessions) {
+        localStorage.setItem(SESSIONS_KEY, JSON.stringify(sessions));
     }
     
     // Get current user ID
@@ -47,7 +70,45 @@ document.addEventListener('DOMContentLoaded', function() {
         localStorage.setItem(USERNAME_DISPLAY_KEY, name);
     }
     
-    // Register new user
+    // Join a multiplayer session
+    function joinSession(sessionId) {
+        localStorage.setItem(CURRENT_SESSION_KEY, sessionId);
+        // Load session-specific data
+        const sessions = getSessions();
+        if (sessions[sessionId]) {
+            // User shares the skin pool with others in the session
+            console.log('Joined session:', sessionId);
+        }
+    }
+    
+    // Create a new multiplayer session
+    function createSession() {
+        const sessions = getSessions();
+        const sessionId = 'session_' + Date.now();
+        sessions[sessionId] = {
+            created: new Date().toISOString(),
+            maxUsers: CONFIG.maxConcurrentUsers,
+            currentUsers: 0,
+            sharedSkins: true
+        };
+        saveSessions(sessions);
+        setCurrentSession(sessionId);
+        return sessionId;
+    }
+    
+    // Set current session
+    function setCurrentSession(sessionId) {
+        localStorage.setItem(CURRENT_SESSION_KEY, sessionId);
+    }
+    
+    // Get current session
+    function getCurrentSessionId() {
+        return localStorage.getItem(CURRENT_SESSION_KEY);
+    }
+    
+    // ==========================================
+    // REGISTER & LOGIN
+    // ==========================================
     function registerUser(username) {
         var users = getUsers();
         if (users[username]) {
@@ -58,7 +119,8 @@ document.addEventListener('DOMContentLoaded', function() {
             created: new Date().toISOString(),
             inventory: [],
             upgradeCount: 0,
-            totalSpent: 0
+            totalSpent: 0,
+            sessionId: getCurrentSessionId() || 'default'
         };
         saveUsers(users);
         setCurrentUser(username);
@@ -66,7 +128,6 @@ document.addEventListener('DOMContentLoaded', function() {
         return { success: true, message: 'Registration successful' };
     }
     
-    // Login user
     function loginUser(username) {
         var users = getUsers();
         if (!users[username]) {
@@ -82,7 +143,6 @@ document.addEventListener('DOMContentLoaded', function() {
         return { success: true, message: 'Login successful' };
     }
     
-    // Logout user
     function logoutUser() {
         setCurrentUser('guest');
         setUsername('Guest');
@@ -159,127 +219,6 @@ document.addEventListener('DOMContentLoaded', function() {
     // ==========================================
     // USER INITIALIZATION
     // ==========================================
-    function getUsers() {
-        const data = localStorage.getItem(USERS_KEY);
-        return data ? JSON.parse(data) : {};
-    }
-    
-    function saveUsers(users) {
-        localStorage.setItem(USERS_KEY, JSON.stringify(users));
-    }
-    
-    // Get inventory for current user
-    function getInventory() {
-        const storageKey = INVENTORY_PREFIX + getCurrentUser();
-        const data = localStorage.getItem(storageKey);
-        return data ? JSON.parse(data) : [];
-    }
-    
-    function saveInventory(inventory) {
-        const storageKey = INVENTORY_PREFIX + getCurrentUser();
-        localStorage.setItem(storageKey, JSON.stringify(inventory));
-    }
-    
-    // Get upgrade count for current user
-    function getUpgradeCount() {
-        const storageKey = UPGRADE_COUNT_PREFIX + getCurrentUser();
-        const data = localStorage.getItem(storageKey);
-        return data ? parseInt(data) : 0;
-    }
-    
-    function saveUpgradeCount(count) {
-        const storageKey = UPGRADE_COUNT_PREFIX + getCurrentUser();
-        localStorage.setItem(storageKey, count.toString());
-    }
-    
-    // Get total spent for current user
-    function getTotalSpent() {
-        const storageKey = TOTAL_SPENT_PREFIX + getCurrentUser();
-        const data = localStorage.getItem(storageKey);
-        return data ? parseInt(data) : 0;
-    }
-    
-    function saveTotalSpent(amount) {
-        const storageKey = TOTAL_SPENT_PREFIX + getCurrentUser();
-        localStorage.setItem(storageKey, amount.toString());
-    }
-    
-    // Initialize new user inventory
-    function initializeNewUserInventory(inventory) {
-        inventory.push(
-            { id: 1, skinId: 'ak-47-redline', name: 'AK-47 | Redline', price: 125, upgraded: false, category: 'AK-47' },
-            { id: 2, skinId: 'm4a4-howl', name: 'M4A4 | Howl', price: 89, upgraded: false, category: 'M4A4' },
-            { id: 3, skinId: 'p250-asimov', name: 'P250 | Asimov', price: 45, upgraded: true, category: 'P250' }
-        );
-        saveInventory(inventory);
-    }
-    
-    // ==========================================
-    // USER INTERFACE
-    // ==========================================
-    function createUserInterface() {
-        var users = getUsers();
-        var currentUser = getCurrentUser();
-        var html = '';
-        
-        // Login/Logout links + Register
-        if (!isLoggedIn()) {
-            html = `
-                <div class="flex items-center gap-2">
-                    <input type="text" id="reg-username" class="px-2 py-1 bg-gray-800 rounded text-white text-sm col-12 col-md-10 mb-2 col-lg-8" placeholder="Username">
-                    <button id="btn-register" class="px-3 py-1 bg-rust-orange text-black text-sm rounded hover:bg-orange-600 transition-colors col-12 col-md-12 mt-2">Register</button>
-                    <button id="btn-login" class="px-3 py-1 bg-white/10 rounded text-white text-sm hover:bg-white/20 transition-colors col-12 col-md-12 mt-2">Login</button>
-                </div>
-            `;
-        } else {
-            html = `
-                <div class="flex items-center gap-3">
-                    <span class="text-white/60 text-sm">Welcome, <strong id="user-name">${getUsername()}</strong></span>
-                    <button class="px-2 py-1 bg-white/10 rounded text-white text-sm hover:bg-white/20 transition-colors" onclick="logoutUser()">Logout</button>
-                </div>
-            `;
-        }
-        
-        // Insert after header brand
-        var brand = document.querySelector('.rust-orange');
-        if (brand) {
-            brand.parentNode.insertAdjacentHTML('afterend', html);
-        }
-        
-        // Add event listeners
-        document.getElementById('btn-register').addEventListener('click', function() {
-            var username = document.getElementById('reg-username').value.trim();
-            if (username) {
-                var result = registerUser(username);
-                alert(result.message);
-                if (result.success) {
-                    document.getElementById('reg-username').value = '';
-                    // Refresh UI
-                    createUserInterface();
-                }
-            }
-        });
-        
-        document.getElementById('btn-login').addEventListener('click', function() {
-            var username = document.getElementById('reg-username').value.trim();
-            if (username) {
-                var result = loginUser(username);
-                alert(result.message);
-                if (result.success) {
-                    document.getElementById('reg-username').value = '';
-                    // Refresh UI
-                    createUserInterface();
-                    updateUIForUser();
-                }
-            }
-        });
-    }
-    
-    // ==========================================
-    // APPLICATION START
-    // ==========================================
-    
-    // Initialize users from localStorage
     var users = getUsers();
     
     // Set up current user - use existing or create default
@@ -291,7 +230,8 @@ document.addEventListener('DOMContentLoaded', function() {
             created: new Date().toISOString(),
             inventory: [],
             upgradeCount: 0,
-            totalSpent: 0
+            totalSpent: 0,
+            sessionId: getCurrentSessionId() || 'default'
         };
         saveUsers(users);
     }
@@ -305,6 +245,188 @@ document.addEventListener('DOMContentLoaded', function() {
     var upgradeCount = getUpgradeCount();
     var totalSpent = getTotalSpent();
     
+    // ==========================================
+    // ADMIN PANEL
+    // ==========================================
+    function showAdminPanel() {
+        if (prompt('Enter admin password:') !== CONFIG.adminPassword) {
+            alert('Access denied');
+            return;
+        }
+        
+        const adminWindow = window.open('', '_blank', 'width=600,height=400');
+        adminWindow.document.write(`
+            <html><head><title>Rustgrade Admin Panel</title>
+            <style>
+                body { font-family: system-ui; background: #0a0a0a; color: #fff; padding: 20px; }
+                .skin-entry { background: #1a1a1a; padding: 10px; margin: 10px 0; border-radius: 8; border: 1px solid #333; }
+                .skin-entry img { width: 50px; height: 35px; object-fit: cover; margin-right: 10px; }
+                .skin-entry .name { font-weight: bold; margin-bottom: 5px; display: block; }
+                .skin-entry .price { color: #rust-orange; font-weight: bold; }
+                .btn { padding: 5px 10px; border: none; border-radius: 4; cursor: pointer; font-size: 12px; }
+                .btn-update { background: #rust-orange; color: black; }
+                .btn-delete { background: #ff4444; color: white; }
+                .btn-add { background: #44aa44; color: white; }
+                .close { float: right; font-size: 24px; color: #888; cursor: pointer; }
+            </style></head><body>
+            <h2>Rustgrade Admin Panel</h2>
+            <button class="close" onclick="window.close()">&times;</button>
+            <h3>Manage Skins Database</h3>
+            <div id="skin-list"></div>
+            <h3>Add New Skin</h3>
+            <form id="add-skin-form">
+                <input type="text" id="new-skin-id" placeholder="Skin ID" required>
+                <input type="text" id="new-skin-name" placeholder="Skin Name" required>
+                <input type="number" id="new-skin-price" placeholder="Price" required>
+                <input type="number" id="new-upgrade-chance" placeholder="Upgrade Chance (%)" step="0.01" required>
+                <input type="text" id="new-skin-category" placeholder="Category" required>
+                <button type="submit" class="btn btn-add">Add Skin</button>
+            </form>
+            <h3>Configuration</h3>
+            <div>
+                <label>Max Concurrent Users: <input type="number" id="max-users" value="${CONFIG.maxConcurrentUsers}"></label>
+                <label>Upgrade Chance Multiplier: <input type="number" id="chance-multiplier" value="${CONFIG.upgradeChanceMultiplier}" step="0.1"></label>
+                <button onclick="saveConfig()" class="btn">Save Config</button>
+            </div>
+            <script>
+                // Load current skins
+                const skinsData = ${JSON.stringify(skinsData, null, 2)};
+                const skinList = document.getElementById('skin-list');
+                skinList.innerHTML = '';
+                Object.entries(skinsData).forEach(([id, skin]) => {
+                    const div = document.createElement('div');
+                    div.className = 'skin-entry';
+                    div.innerHTML = \`<img src="\${skin.image}" alt="\${skin.name}"><div><div class="name">\${skin.name}</div><div class="price">\${skin.price}€</div><div>Chance: \${(skin.upgradeChance * 100).toFixed(1)}%</div></div><button class="btn btn-delete" onclick="deleteSkin('\${id}')">Delete</button></div>`;
+                    skinList.appendChild(div);
+                });
+                
+                document.getElementById('add-skin-form').addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const newSkinId = document.getElementById('new-skin-id').value;
+                    const newSkinName = document.getElementById('new-skin-name').value;
+                    const newSkinPrice = parseFloat(document.getElementById('new-skin-price').value);
+                    const newUpgradeChance = parseFloat(document.getElementById('new-upgrade-chance').value) / 100;
+                    const newSkinCategory = document.getElementById('new-skin-category').value;
+                    
+                    skinsData[newSkinId] = {
+                        name: newSkinName,
+                        rarity: 'Mil-Spec',
+                        price: newSkinPrice,
+                        originalPrice: Math.round(newSkinPrice * 1.12),
+                        upgradeChance: newUpgradeChance,
+                        image: 'https://via.placeholder.com/200x150/2a2a2a/ffffff?text=' + newSkinName.replace(/[^a-zA-Z0-9]/g, '+'),
+                        category: newSkinCategory
+                    };
+                    
+                    // Refresh the panel
+                    adminWindow.document.body.innerHTML = '';
+                    adminWindow.document.body.innerHTML = this.parentElement.parentElement.parentElement.innerHTML;
+                });
+                
+                function deleteSkin(id) {
+                    delete skinsData[id];
+                    alert('Skin ' + id + ' deleted');
+                    adminWindow.location.reload();
+                }
+                
+                function saveConfig() {
+                    CONFIG.maxConcurrentUsers = parseInt(document.getElementById('max-users').value) || 5;
+                    CONFIG.upgradeChanceMultiplier = parseFloat(document.getElementById('chance-multiplier').value) || 1.0;
+                    alert('Configuration saved!');
+                    adminWindow.close();
+                }
+            </script>
+        </body></html>
+        `);
+    }
+    
+    // ==========================================
+    // ENHANCED UPGRADE SYSTEM
+    // ==========================================
+    function performUpgrade(skin) {
+        // Apply config multiplier
+        const effectiveChance = skin.upgradeChance * CONFIG.upgradeChanceMultiplier;
+        const success = Math.random() < effectiveChance;
+        
+        upgradeCount++;
+        totalSpent += skin.price;
+
+        // Update inventory if successful
+        if (success) {
+            const skinEl = inventory.find(item => item.skinId === skin.id || item.name === skin.name);
+            if (skinEl) {
+                const upgraded = getRandomUpgradedSkin(skin);
+                skinEl.name = upgraded.name;
+                skinEl.price = upgraded.price;
+                skinEl.upgraded = true;
+            }
+        }
+
+        // Save state
+        saveUpgradeCount(upgradeCount);
+        saveTotalSpent(totalSpent);
+        saveInventory(inventory);
+
+        // Update achievements
+        updateAchievements();
+
+        if (success) {
+            showUpgradeResult(true, skin);
+        } else {
+            showUpgradeResult(false, skin);
+        }
+    }
+    
+    // ==========================================
+    // MULTI-PLAYER SKIN POOL
+    // ==========================================
+    function getSharedSkinPool() {
+        const sessionId = getCurrentSessionId();
+        if (!sessionId) return [];
+        
+        const sessions = getSessions();
+        if (sessions[sessionId] && sessions[sessionId].sharedSkins) {
+            // Return all inventory from session participants
+            // For demo, return a mix of all users' skins
+            const allSkins = [];
+            for (const userId in users) {
+                const userInventory = getInventoryByUser(userId);
+                allSkins.push(...userInventory);
+            }
+            return allSkins;
+        }
+        return inventory;
+    }
+    
+    // ==========================================
+    // USER INTERFACE UPDATES
+    // ==========================================
+    // Add admin button for logged-in users
+    if (isLoggedIn()) {
+        const header = document.querySelector('header');
+        if (header) {
+            const adminBtn = document.createElement('button');
+            adminBtn.className = 'px-3 py-1 bg-white/10 rounded-lg text-white text-sm hover:bg-white/20 transition-colors';
+            adminBtn.innerHTML = 'Admin';
+            adminBtn.onclick = showAdminPanel;
+            // Insert after user name
+            const userName = document.getElementById('user-name');
+            if (userName) {
+                userName.parentNode.insertBefore(adminBtn, userName.nextSibling);
+            } else {
+                // Add to header right side
+                const rightSide = header.querySelector('.flex.items-center.gap-3');
+                if (rightSide) {
+                    rightSide.appendChild(adminBtn);
+                }
+            }
+        }
+    }
+    
+    // ==========================================
+    // INITIALIZE & START
+    // ==========================================
+    
     // Create user interface
     createUserInterface();
     
@@ -312,12 +434,8 @@ document.addEventListener('DOMContentLoaded', function() {
     updateUIForUser();
     
     // ==========================================
-    // REST OF THE SYSTEM (upgrades, achievements, etc.)
-    // ... (rest of the existing script code)
+    // RETURN PUBLIC METHODS
     // ==========================================
-    
-    // For demo purposes, let's just show the user interface is set up
-    console.log('Rustgrade Demo initialized with user system');
-    console.log('Current user:', getCurrentUser());
-    console.log('Users count:', Object.keys(users).length);
+    window.adminPanel = { showAdminPanel };
+    window CONFIG;
 });
